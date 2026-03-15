@@ -41,8 +41,6 @@ Each item in the game inherits from a `BaseSortableItem` class.
 * **The Logic:** Instead of hard-coding item types, the system uses an **ID-based matching system**.
 * **Scalability:** New mechanical parts can be added to the game by simply creating a new **ScriptableObject** and assigning it to a prefab. The sorting bins automatically detect if the item's `ID` matches their required `TargetID`.
 
-
-
 ---
 
 ## 🏗 Project Structure
@@ -55,19 +53,6 @@ SteamPunk_Sorting_Game/
 │   │   ├── ScriptableObjs/  # Item Data and Level Configurations
 │   │   └── Shaders/         # Custom Metallic & Steam Shaders
 │   └── Media/               # Screenshots and Demo Videos
-
-## 🧠 What I Learned
-
-🛠 Software Engineering & C#
-
-### 1. Software Engineering & C#
-**Singleton vs. Dependency Injection:** Learned when to use singletons for global managers (like ScoreManager) and when to avoid them to keep the code testable.
-**Coroutines for Gameplay Loops:** Utilized Coroutines to manage timed level sequences and pneumatic door animations without blocking the main thread. 
-
-### 2. The Multi-Step Frying Logic (State Machine)
-**Challenge:** Handling the transition of a steak from `Raw` → `Cooked` → `Burned` while managing UI updates and sound effects simultaneously.
-**Solution:** I developed a state-driven logic within the `StoveCounter`. By using a timer-based check against a **ScriptableObject** data set, the counter independently manages its own state. 
-* This decoupled the logic: the Stove only cares about the timer, while the **Sound Manager** and **UI** simply listen for state change events to trigger the "sizzling" audio or the "warning" flashing effect.
 
 ---
 
